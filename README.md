@@ -62,13 +62,24 @@ needed.
 | macOS | `AVAAmidar-osx-arm64.tar.gz` (Apple silicon), `AVAAmidar-osx-x64.tar.gz` (Intel) |
 | Linux | `AVAAmidar-linux-x64.tar.gz`, `AVAAmidar-linux-arm64.tar.gz`, `AVAAmidar-linux-arm.tar.gz` |
 
-```bash
-tar -xzf AVAAmidar-linux-x64.tar.gz     # or linux-arm64, linux-arm, osx-arm64, osx-x64
-./AVAAmidar
-```
+- **Windows**: unzip and run `AVAAmidar.exe`.
+- **macOS**: untar and open `AVAAmidar.app` (drag it to Applications if you like). It isn't signed with an Apple
+  developer ID, so the first time macOS won't open it: choose **Done**, then open **System Settings › Privacy &
+  Security**, scroll down to the note about AVAAmidar and click **Open Anyway**. After that it opens like any other
+  app. If macOS says instead that the app "is damaged and can't be opened", it isn't: clear the download mark
+  once, in Terminal in the folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVAAmidar.app
+  ```
+- **Linux**: untar and run it; `install-desktop` puts it in the app launcher with its icon (`uninstall-desktop`
+  takes it out again; after moving the game, install again):
+  ```bash
+  tar -xzf AVAAmidar-linux-x64.tar.gz     # or linux-arm64, linux-arm
+  ./AVAAmidar
+  ./AVAAmidar install-desktop
+  ```
 
-On Windows, unzip and run `AVAAmidar.exe`. On macOS, if Gatekeeper refuses to open it, run
-`xattr -d com.apple.quarantine AVAAmidar` once. Run with `--no-audio` for silence.
+Run with `--no-audio` for silence; `AVAAmidar --version` prints the version.
 
 **Sound** comes through OpenAL Soft, built in for every platform. In a virtual machine the game
 detects it and uses a larger audio buffer, so the sound doesn't break up.

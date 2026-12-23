@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVA Amidar's icon: a board of lines being painted, two boxes already filled in and a paint trail leading to
+       the painter's glowing dot. Original shapes, no characters. make-icons.sh renders it (AppIcon-small.svg below 32 px). -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#141a3a"/>
+  <!-- filled boxes -->
+  <rect x="44" y="44" width="84" height="56" fill="#f0547a"/>
+  <rect x="128" y="156" width="84" height="56" fill="#38c9b4"/>
+  <!-- unpainted lines -->
+  <g stroke="#4a5288" stroke-width="10" stroke-linecap="square" fill="none">
+    <path d="M44 44 H212 M44 100 H212 M44 156 H212 M44 212 H212"/>
+    <path d="M44 44 V212 M128 44 V212 M212 44 V212 M86 100 V156 M170 44 V100"/>
+  </g>
+  <!-- painted lines: round both filled boxes, and the trail -->
+  <g stroke="#ffe04a" stroke-width="10" stroke-linecap="square" fill="none">
+    <path d="M44 44 H128 V100 H44 Z"/>
+    <path d="M128 156 H212 V212 H128 Z"/>
+    <path d="M128 100 V156 M44 100 V156 H86"/>
+  </g>
+  <!-- the painter -->
+  <circle cx="86" cy="156" r="17" fill="#ffffff"/>
+  <circle cx="86" cy="156" r="9" fill="#ffe04a"/>
+</svg>
